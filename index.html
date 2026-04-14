@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Library Book Catalog System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== LOGIN/REGISTER PAGE ===== -->
+    <section id="home" class="page">
+        <div class="auth-container">
+            <!-- LOGIN FORM -->
+            <div class="form-box active" id="login-form">
+                <h2> Login</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="loginFullname">Fullname</label>
+                        <input type="text" id="loginFullname" placeholder="Enter your fullname" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button class="button" type="submit">Login</button>
+                    <div id="loginError" class="error-message"></div>
+                                    <p>Don't have an account? <a href="#" onclick="showForm('register-form'); return false;">Register here</a></p>
+            </form>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="form-box" id="register-form">
+            <h2> Registration</h2>
+            <form id="registerForm">
+                <div class="input-group">
+                    <label for="regFullname">Fullname</label>
+                    <input type="text" id="regFullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="input-group">
+                    <label for="regStudentID">Student ID</label>
+                    <input type="text" id="regStudentID" placeholder="Enter your student ID" required>
+                </div>
+                <div class="input-group">
+                    <label for="regYearLevel">Year Level</label>
+                    <select id="regYearLevel" required>
+                        <option value="">Select Year Level</option>
+                        <option value="Elementary">Elementary</option>
+                        <option value="Highschool">Highschool</option>
+                        <option value="College">College</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="At least 6 characters" required>
+                </div>
+                <button class="button" type="submit">Register</button>
+                <div id="registerError" class="error-message"></div>
+                <p>Already have an account? <a href="#" onclick="showForm('login-form'); return false;">Login here</a></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STUDENT DASHBOARD PAGE ===== -->
+<section id="student-dashboard-page" class="page" style="display: none;">
+    <div class="hamburger-container">
+        <button class="hamburger" id="studentHamburgerBtn" title="Open Student Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <aside class="sidebar" id="student-sidebar">
+        <div class="sidebar-title">Student Menu</div>
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item" data-section="student-dashboard">Dashboard</a>
+            <a href="#" class="menu-item" data-section="student-categories">Browse Books</a>
+            <a href="#" class="menu-item" data-section="student-about">About</a>
+            <a href="#" class="menu-item logout-btn" id="studentLogoutLink">Log out</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Student Dashboard Section -->
+        <section id="student-dashboard" class="content-section active">
+            <h1>Welcome, <span id="studentName">Student</span>! 
+            <p>Your journey through books starts here.</p>
+            <div class="student-info">
+                <p><strong>Student ID:</strong> <span id="displayStudentID">N/A</span></p>
+                <p><strong>Year Level:</strong> <span id="displayYearLevel">N/A</span></p>
+                <p><strong>Email:</strong> <span id="displayEmail">N/A</span></p>
+            </div>
+        </section>
+
+        <!-- Student Categories Section -->
+        <section id="student-categories" class="content-section">
+            <h2> Book Categories</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Books</button>
+                <button class="filter-btn" data-filter="Elementary">Elementary</button>
+                <button class="filter-btn" data-filter="Highschool">Highschool</button>
+                <button class="filter-btn" data-filter="College">College</button>
+            </div>
+            <div class="books-grid" id="studentBooksGrid"></div>
+        </section>
+
+        <!-- Student About Section -->
+        <section id="student-about" class="content-section">
+            <h2>Learn More About Us</h2>
+            <div class="about-content">
+                <p style="margin-bottom:20px;">
+                    <strong>ONLINE LIBRARY BOOK CATALOG VIEWER</strong> allows students to easily browse 
+                    and view available and borrowed books in a library. It provides a simple and 
+                    organized display of book titles and authors for quick reference.
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3> Book Viewing</h3>
+                        <p>Display a list of books with their titles and authors in an organized format.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3> Availability Status</h3>
+                        <p>Clearly shows whether a book is available or currently borrowed.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3> Organized Listing</h3>
+                        <p>Books are arranged by category for easier browsing.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3> Simple Interface</h3>
+                        <p>Focuses on viewing information with an intuitive and user-friendly design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Logout Modal -->
+        <div class="modal hidden" id="studentLogoutModal">
+            <div class="modal-content">
+                <h2>Confirm Logout</h2>
+                <p>Are you sure you want to log out?</p>
+                                <div class="modal-buttons">
+                    <button class="btn btn-yes" id="confirmStudentLogout">Yes</button>
+                    <button class="btn btn-no" id="cancelStudentLogout">No</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- ===== ADMIN DASHBOARD PAGE ===== -->
+<section id="admin-dashboard-page" class="page" style="display: none;">
+    <div class="hamburger-container">
+        <button class="hamburger" id="adminHamburgerBtn" title="Open Admin Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <aside class="sidebar" id="admin-sidebar">
+        <div class="sidebar-title">Admin Panel</div>
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item" data-section="admin-dashboard">Dashboard</a>
+            <a href="#" class="menu-item" data-section="admin-browse">Browse Library</a>
+            <a href="#" class="menu-item" data-section="admin-manage">Manage Books</a>
+            <a href="#" class="menu-item logout-btn" id="adminLogoutLink">Log out</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Admin Dashboard Section -->
+        <section id="admin-dashboard" class="content-section active">
+            <div class="center-box">
+                <h1> WELCOME, ADMIN <span class="role-badge">ADMIN</span></h1>
+                <p> Total Books: <span id="totalBooks">0</span></p>
+            </div>
+        </section>
+
+        <!-- Admin Browse Books Section -->
+        <section id="admin-browse" class="content-section">
+            <h2> Library Catalog Management</h2>
+            <div class="browse-container">
+                <div class="category-sidebar">
+                    <h3>Categories</h3>
+                    <button class="category-btn active" data-category="Elementary">Elementary</button>
+                    <button class="category-btn" data-category="Highschool">Highschool</button>
+                    <button class="category-btn" data-category="College">College</button>
+                </div>
+                <div class="book-list-container">
+                    <div id="adminBookList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Manage Books Section -->
+        <section id="admin-manage" class="content-section">
+            <h2 id="formTitle"> Add / Edit Book</h2>
+            <form class="edit-form" id="editForm">
+                <input type="hidden" id="editId">
+
+                <div class="form-group">
+                    <label for="editTitle">Title:</label>
+                    <input type="text" id="editTitle" placeholder="Book title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editAuthor">Author:</label>
+                    <input type="text" id="editAuthor" placeholder="Author name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editCategory">Category:</label>
+                    <select id="editCategory" required>
+                        <option value="Elementary">Elementary</option>
+                        <option value="Highschool">Highschool</option>
+                        <option value="College">College</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editStatus">Status:</label>
+                    <select id="editStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="Borrowed">Borrowed</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+                    <button type="button" class="btn" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Admin Logout Modal -->
+        <div class="modal hidden" id="adminLogoutModal">
+            <div class="modal-content">
+                <h2>Confirm Logout</h2>
+                <p>Are you sure you want to log out?</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-yes" id="confirmAdminLogout">Yes</button>
+                    <button class="btn btn-no" id="cancelAdminLogout">No</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+     <script src="script.js"></script>
+</body>
+</html>
